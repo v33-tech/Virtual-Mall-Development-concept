@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pacific Racing Betting</title>
+    
+    <style>
+        :root {
+            --primary: #1a472a;
+            --secondary: #2e8b57;
+            --accent: #ff6b35;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --info: #17a2b8;
+            --border-radius: 12px;
+            --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            min-height: 100vh;
+            padding: 15px;
+            color: var(--dark);
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 35px;
+            height: 35px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .logo h1 {
+            font-size: 1.4rem;
+            color: white;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .logout-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .logout-btn:hover {
+            background: #e55a2b;
+            transform: translateY(-2px);
+        }
+
+        .center-section {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        .center-section h1 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .games-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .game-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+            transition: var(--transition);
+            border-top: 5px solid var(--secondary);
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .game-header {
+            background: white;
+            color: var(--primary);
+            padding: 12px 15px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .game-header h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .game-content {
+            padding: 15px;
+        }
+
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .items-table th {
+            text-align: center;
+            padding: 10px;
+            background: var(--light);
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .items-table td {
+            padding: 12px;
+            border: 1px solid #eaeaea;
+            vertical-align: top;
+        }
+
+        .item-group h4 {
+            margin-bottom: 8px;
+            color: var(--secondary);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .item {
+            display: flex;
+            align-items: center;
+            padding: 8px;
+            margin: 6px 0;
+            background: #f8f9ff;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .item:hover {
+            background: #eef2ff;
+            transform: translateX(5px);
+        }
+
+        .item.selected {
+            background: #e6f7ff;
+            border-color: var(--success);
+        }
+
+        .item input {
+            margin-right: 8px;
+            transform: scale(1.2);
+        }
+
+        .item label {
+            flex: 1;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+        }
+
+        .price {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .calculator-section {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 20px;
+            border-top: 5px solid var(--accent);
+        }
+
+        .calculator-section h2 {
+            margin-bottom: 15px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--light);
+            color: var(--primary);
+            text-align: center;
+            font-size: 1.3rem;
+        }
+
+        .selected-items-list {
+            max-height: 200px;
+            overflow-y: auto;
+            margin: 12px 0;
+            padding: 10px;
+            background: var(--light);
+            border-radius: 8px;
+        }
+
+        .selected-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+            position: relative;
+        }
+
+        .selected-item:last-child {
+            border-bottom: none;
+        }
+
+        .selected-item .bet-details {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .selected-item .bet-name {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .selected-item .bet-type {
+            font-size: 0.75rem;
+            color: #666;
+        }
+
+        .selected-item .bet-price {
+            font-weight: 600;
+            color: var(--primary);
+            margin: 0 10px;
+            font-size: 0.9rem;
+        }
+
+        .cancel-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            border-radius: 4px;
+        }
+
+        .cancel-btn:hover {
+            background: #c82333;
+            transform: scale(1.1);
+        }
+
+        .amount-input {
+            margin: 15px 0;
+        }
+
+        .amount-input label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .amount-input input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .amount-input input:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(46, 139, 87, 0.2);
+        }
+
+        .summary {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .summary h3 {
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .summary .total {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .qr-btn {
+            width: 100%;
+            background: linear-gradient(to right, #6c757d, #495057);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .qr-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 136, 255, 0.3);
+        }
+
+        .potential-return {
+            background: #e8f5e9;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 12px 0;
+            text-align: center;
+            border-left: 4px solid var(--success);
+        }
+
+        .potential-return h4 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .return-amount {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--success);
+        }
+
+        .multiplier-info {
+            background: #fff3cd;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            text-align: center;
+            border-left: 4px solid var(--warning);
+            font-size: 0.8rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(40, 167, 69, 0.3);
+        }
+
+        .qr-section {
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        #qrImageContainer {
+            display: none;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: var(--box-shadow);
+            border: 2px solid #e0e0e0;
+        }
+
+        #imgBox {
+            margin-bottom: 12px;
+        }
+
+        #qrImage {
+            max-width: 180px;
+            border-radius: 8px;
+        }
+
+        .qr-download-btn {
+            width: 100%;
+            background: linear-gradient(to right, var(--info), #0d6efd);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+        }
+
+        .qr-download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(13, 110, 253, 0.3);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 15px;
+            color: #6c757d;
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 15px;
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 10px;
+            color: #155724;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .success-icon {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+        }
+
+        /* Selections display */
+        .selections-display {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 12px;
+            margin: 12px 0;
+            display: none;
+        }
+
+        .selections-display h4 {
+            margin: 0 0 8px 0;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .selected-bet-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 10px;
+            background: white;
+            border-radius: 6px;
+            margin: 5px 0;
+            border-left: 4px solid var(--info);
+        }
+
+        .selected-bet-item .bet-info {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .selected-bet-item .bet-price {
+            font-weight: 600;
+            color: var(--primary);
+            margin: 0 10px;
+            font-size: 0.9rem;
+        }
+
+        .bet-remove {
+            background: var(--danger);
+            color: white;
+            border: none;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bet-remove:hover {
+            background: #c82333;
+            transform: scale(1.1);
+        }
+
+        .total-odds {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid #ddd;
+            font-weight: bold;
+            text-align: right;
+            font-size: 0.9rem;
+        }
+
+        /* Animation for items */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .item {
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Mobile-specific adjustments */
+        @media (max-width: 480px) {
+            .items-table th, .items-table td {
+                padding: 8px;
+            }
+            
+            .item label {
+                font-size: 0.85rem;
+            }
+            
+            .center-section h1 {
+                font-size: 1.3rem;
+            }
+            
+            .logo h1 {
+                font-size: 1.2rem;
+            }
+            
+            .game-header h3 {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            body {
+                padding: 10px;
+            }
+            
+            .game-content {
+                padding: 10px;
+            }
+            
+            .items-table {
+                font-size: 0.8rem;
+            }
+            
+            .item-group h4 {
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">PR</div>
+                <h1 style="text-align: center;">Sports Betting</h1>
+            </div>
+
+        </header>
+
+        <!-- Fixtures Header -->
+        <div class="center-section">
+            <h1>MENS INTERNATIONAL FOOTY FIXTURES</h1>
+        </div>
+
+        <div class="games-container">
+            <!-- Game 1 -->
+            <div class="game-card">
+                <div class="game-header">
+                    <h3>GAME 1: PNG vs FIJI</h3>
+                    <div class="item-count">4 Items</div>
+                </div>
+                <div class="game-content">
+                    <table class="items-table">
+                        <thead>
+                            <tr>
+                                <th>HOME</th>
+                                <th>AWAY</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="item-group">
+                                        <h4>1-12</h4>
+                                        <div class="item" data-id="game1-home-1-12" data-price="3.05" data-type="1-12">
+                                            <input type="checkbox" id="item-game1-home-1-12">
+                                            <label for="item-game1-home-1-12">PNG Kumuls <span class="price">K3.05</span></label>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="item-group">
+                                        <h4>1-12</h4>
+                                        <div class="item" data-id="game1-away-1-12" data-price="4.05" data-type="1-12">
+                                            <input type="checkbox" id="item-game1-away-1-12">
+                                            <label for="item-game1-away-1-12">Fiji Bati <span class="price">K4.05</span></label>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="item-group">
+                                        <h4>13+</h4>
+                                        <div class="item" data-id="game1-home-13+" data-price="2.15" data-type="13+">
+                                            <input type="checkbox" id="item-game1-home-13+">
+                                            <label for="item-game1-home-13+">PNG Kumuls <span class="price">K2.15</span></label>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="item-group">
+                                        <h4>13+</h4>
+                                        <div class="item" data-id="game1-away-13+" data-price="5.20" data-type="13+">
+                                            <input type="checkbox" id="item-game1-away-13+">
+                                            <label for="item-game1-away-13+">Fiji Bati <span class="price">K5.20</span></label>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Game 2 -->
+            <div class="game-card">
+                <div class="game-header">
+                    <h3>GAME 2: ENGLAND vs AUSTRALIA</h3>
+                    <div class="item-count">4 Items</div>
+                </div>
+                <div class="game-content">
+                    <table class="items-table">
+                        <thead>
+                            <tr>
+                                <th>HOME</th>
+                                <th>AWAY</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="item-group">
+                                        <h4>1-12</h4>
+                                        <div class="item" data-id="game2-home-1-12" data-price="4.35" data-type="1-12">
+                                            <input type="checkbox" id="item-game2-home-1-12">
+                                            <label for="item-game2-home-1-12">England <span class="price">K4.35</span></label>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="item-group">
+                                        <h4>1-12</h4>
+                                        <div class="item" data-id="game2-away-1-12" data-price="4.05" data-type="1-12">
+                                            <input type="checkbox" id="item-game2-away-1-12">
+                                            <label for="item-game2-away-1-12">Australia <span class="price">K4.05</span></label>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="item-group">
+                                        <h4>13+</h4>
+                                        <div class="item" data-id="game2-home-13+" data-price="3.50" data-type="13+">
+                                            <input type="checkbox" id="item-game2-home-13+">
+                                            <label for="item-game2-home-13+">England <span class="price">K3.50</span></label>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="item-group">
+                                        <h4>13+</h4>
+                                        <div class="item" data-id="game2-away-13+" data-price="3.00" data-type="13+">
+                                            <input type="checkbox" id="item-game2-away-13+">
+                                            <label for="item-game2-away-13+">Australia <span class="price">K3.00</span></label>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Game 3 -->
+            <div class="game-card">
+                <div class="game-header">
+                    <h3>GAME 3: NZ KIWI vs TONGA XIII</h3>
+                    <div class="item-count">4 Items</div>
+                </div>
+                <div class="game-content">
+                    <table class="items-table">
+                        <thead>
+                            <tr>
+                                <th>HOME</th>
+                                <th>AWAY</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="item-group">
+                                        <h4>1-12</h4>
+                                        <div class="item" data-id="game3-home-1-12" data-price="3.15" data-type="1-12">
+                                            <input type="checkbox" id="item-game3-home-1-12">
+                                            <label for="item-game3-home-1-12">NZ Kiwi <span class="price">K3.15</span></label>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="item-group">
+                                        <h4>1-12</h4>
+                                        <div class="item" data-id="game3-away-1-12" data-price="5.05" data-type="1-12">
+                                            <input type="checkbox" id="item-game3-away-1-12">
+                                            <label for="item-game3-away-1-12">Tonga XIII <span class="price">K5.05</span></label>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="item-group">
+                                        <h4>13+</h4>
+                                        <div class="item" data-id="game3-home-13+" data-price="1.09" data-type="13+">
+                                            <input type="checkbox" id="item-game3-home-13+">
+                                            <label for="item-game3-home-13+">NZ Kiwi <span class="price">K1.09</span></label>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="item-group">
+                                        <h4>13+</h4>
+                                        <div class="item" data-id="game3-away-13+" data-price="7.15" data-type="13+">
+                                            <input type="checkbox" id="item-game3-away-13+">
+                                            <label for="item-game3-away-13+">Tonga XIII <span class="price">K7.15</span></label>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Betting Calculator Section (After All Games) -->
+        <div class="calculator-section">
+            <h2>Betting Calculator</h2>
+            
+            <div class="selected-items-list" id="selectedItemsList">
+                <div class="empty-state">No bets selected yet</div>
+            </div>
+            
+            <div class="amount-input">
+                <label for="betAmount">Enter Bet Amount (K)</label>
+                <input type="number" id="betAmount" placeholder="Enter amount in Kina" min="1" step="1">
+            </div>
+            
+            <div class="multiplier-info" id="multiplierInfo" style="display: none;">
+                Multi-Game Multiplier Active: Odds from all selected games will be multiplied together
+            </div>
+            
+            <div class="potential-return" id="potentialReturn" style="display: none;">
+                <h4>Potential Return</h4>
+                <div class="return-amount" id="returnAmount">K0.00</div>
+            </div>
+            
+            <div class="summary">
+                <h3>Total Stake</h3>
+                <div class="total">K<span id="totalStake">0.00</span></div>
+                <div class="items-count"><span id="selectedCount">0</span> bets selected</div>
+            </div>
+            
+            <!-- Selections Display Area -->
+            <div class="selections-display" id="selectionsDisplay">
+                <h4>Your Selections:</h4>
+                <div id="selectedBetsList"></div>
+                <div class="total-odds">
+                    Total Odds: <span id="totalOdds">K1.00</span>
+                </div>
+            </div>
+            
+            <button class="qr-btn" id="generateQR">
+                🔗 Generate QR Code For Your Selections
+            </button>
+            
+            <!-- QR Code Section -->
+            <div class="qr-section">
+                <div id="qrImageContainer">
+                    <div id="imgBox">
+                        <img src="" id="qrImage">
+                    </div>
+                    <button class="qr-download-btn" id="downloadQR">Download QR Code</button>
+                </div>
+            </div>
+            
+            <button class="submit-btn" id="submitOrder">
+                ✓ Place Bet
+            </button>
+            
+            <div class="success-message" id="successMessage">
+                <div class="success-icon">✅</div>
+                <h3>Bet Placed Successfully!</h3>
+                <p>Your bet has been registered. Good luck!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class MultiGameBettingCalculator {
+            constructor() {
+                this.selectedBets = [];
+                this.betAmount = 0;
+                this.totalOdds = 1.00;
+                this.currentQRContent = '';
+                this.init();
+            }
+
+            init() {
+                this.attachEventListeners();
+                this.updateSummary();
+            }
+
+            attachEventListeners() {
+                // Bet selection - only allow one selection per game
+                document.addEventListener('change', (e) => {
+                    if (e.target.type === 'checkbox') {
+                        this.handleBetSelection(e.target);
+                    }
+                });
+
+                // Bet amount input
+                document.getElementById('betAmount').addEventListener('input', (e) => {
+                    this.betAmount = parseFloat(e.target.value) || 0;
+                    this.calculatePotentialReturn();
+                });
+
+                // QR Code generation
+                document.getElementById('generateQR').addEventListener('click', () => {
+                    this.generateQRCode();
+                });
+
+                // Download QR Code
+                document.getElementById('downloadQR').addEventListener('click', () => {
+                    this.downloadQRCode();
+                });
+
+                // Submit order
+                document.getElementById('submitOrder').addEventListener('click', () => {
+                    this.submitBet();
+                });
+            }
+
+            handleBetSelection(checkbox) {
+                const betElement = checkbox.closest('.item');
+                const betId = betElement.dataset.id;
+                const betPrice = parseFloat(betElement.dataset.price);
+                const betType = betElement.dataset.type;
+                const betName = betElement.querySelector('label').childNodes[0].textContent.trim();
+                const gameId = betId.split('-')[0] + '-' + betId.split('-')[1]; // Extract game ID
+
+                // Uncheck other selections in the same game
+                if (checkbox.checked) {
+                    document.querySelectorAll(`.item[data-id^="${gameId}"] input`).forEach(otherCheckbox => {
+                        if (otherCheckbox !== checkbox) {
+                            otherCheckbox.checked = false;
+                            const otherElement = otherCheckbox.closest('.item');
+                            otherElement.classList.remove('selected');
+                            // Remove from selected bets
+                            this.selectedBets = this.selectedBets.filter(bet => !bet.id.startsWith(gameId));
+                        }
+                    });
+
+                    this.selectedBets.push({
+                        id: betId,
+                        price: betPrice,
+                        name: betName,
+                        type: betType,
+                        displayPrice: `K${betPrice.toFixed(2)}`
+                    });
+                    betElement.classList.add('selected');
+                } else {
+                    this.selectedBets = this.selectedBets.filter(bet => bet.id !== betId);
+                    betElement.classList.remove('selected');
+                }
+
+                this.updateSummary();
+                this.updateSelectionsDisplay();
+                this.calculatePotentialReturn();
+            }
+
+            updateSummary() {
+                document.getElementById('selectedCount').textContent = this.selectedBets.length;
+                this.updateSelectedBetsList();
+                
+                // Show/hide multiplier info
+                const multiplierInfo = document.getElementById('multiplierInfo');
+                if (this.selectedBets.length > 1) {
+                    multiplierInfo.style.display = 'block';
+                } else {
+                    multiplierInfo.style.display = 'none';
+                }
+            }
+
+            updateSelectedBetsList() {
+                const selectedBetsList = document.getElementById('selectedItemsList');
+
+                if (this.selectedBets.length === 0) {
+                    selectedBetsList.innerHTML = '<div class="empty-state">No bets selected yet</div>';
+                    return;
+                }
+
+                // ALWAYS get the latest price from the DOM element to ensure real-time updates
+                const updatedBets = this.selectedBets.map(bet => {
+                    const betElement = document.querySelector(`.item[data-id="${bet.id}"]`);
+                    if (betElement) {
+                        const currentPrice = parseFloat(betElement.dataset.price);
+                        const currentDisplayPrice = `K${currentPrice.toFixed(2)}`;
+                        
+                        // Update the bet object with current price
+                        return {
+                            ...bet,
+                            price: currentPrice,
+                            displayPrice: currentDisplayPrice
+                        };
+                    }
+                    return bet;
+                });
+
+                // Update the selectedBets array with current prices
+                this.selectedBets = updatedBets;
+
+                selectedBetsList.innerHTML = this.selectedBets.map((bet, index) => `
+                    <div class="selected-item">
+                        <div class="bet-details">
+                            <div class="bet-name">${bet.name} ${bet.type}</div>
+                            <div class="bet-type">${this.getGameName(bet.id)}</div>
+                        </div>
+                        <span class="bet-price">${bet.displayPrice}</span>
+                        <button class="cancel-btn" onclick="bettingCalculator.removeBetByIndex(${index})">×</button>
+                    </div>
+                `).join('');
+            }
+
+            updateSelectionsDisplay() {
+                const display = document.getElementById('selectionsDisplay');
+                const list = document.getElementById('selectedBetsList');
+                const totalOddsElement = document.getElementById('totalOdds');
+                
+                if (this.selectedBets.length > 0) {
+                    display.style.display = 'block';
+                    
+                    // Update bets list - ALWAYS get current prices from DOM
+                    list.innerHTML = '';
+                    this.selectedBets.forEach((bet, index) => {
+                        // Get current price from DOM element
+                        const betElement = document.querySelector(`.item[data-id="${bet.id}"]`);
+                        let currentPrice = bet.price;
+                        let currentDisplayPrice = bet.displayPrice;
+                        
+                        if (betElement) {
+                            currentPrice = parseFloat(betElement.dataset.price);
+                            currentDisplayPrice = `K${currentPrice.toFixed(2)}`;
+                            
+                            // Update the bet object
+                            this.selectedBets[index].price = currentPrice;
+                            this.selectedBets[index].displayPrice = currentDisplayPrice;
+                        }
+                        
+                        const betElementDiv = document.createElement('div');
+                        betElementDiv.className = 'selected-bet-item';
+                        betElementDiv.innerHTML = `
+                            <div class="bet-info">
+                                <strong>${bet.name}</strong><br>
+                                <small>${bet.type} - ${this.getGameName(bet.id)}</small>
+                            </div>
+                            <span class="bet-price">${currentDisplayPrice}</span>
+                            <button class="bet-remove" onclick="bettingCalculator.removeBet(${index})">×</button>
+                        `;
+                        list.appendChild(betElementDiv);
+                    });
+                    
+                    // Calculate and update total odds using CURRENT prices
+                    this.totalOdds = 1.00;
+                    this.selectedBets.forEach(bet => {
+                        this.totalOdds *= bet.price;
+                    });
+                    
+                    totalOddsElement.textContent = `K${this.totalOdds.toFixed(2)}`;
+                } else {
+                    display.style.display = 'none';
+                }
+            }
+
+            removeBet(index) {
+                // Remove bet from selected bets
+                const removedBet = this.selectedBets[index];
+                this.selectedBets.splice(index, 1);
+                
+                // Uncheck the checkbox
+                const checkbox = document.getElementById(`item-${removedBet.id}`);
+                if (checkbox) {
+                    checkbox.checked = false;
+                    checkbox.closest('.item').classList.remove('selected');
+                }
+                
+                this.updateSummary();
+                this.updateSelectionsDisplay();
+                this.calculatePotentialReturn();
+            }
+
+            // New method to remove bet by index (for cancel buttons)
+            removeBetByIndex(index) {
+                this.removeBet(index);
+            }
+
+            getGameName(betId) {
+                const gameMap = {
+                    'game1': 'PNG vs FIJI',
+                    'game2': 'ENGLAND vs AUSTRALIA',
+                    'game3': 'NZ KIWI vs TONGA XIII'
+                };
+                
+                const gameKey = betId.split('-')[0] + betId.split('-')[1];
+                return gameMap[gameKey] || 'Unknown Game';
+            }
+
+            calculatePotentialReturn() {
+                const potentialReturnDiv = document.getElementById('potentialReturn');
+                const returnAmountDiv = document.getElementById('returnAmount');
+                const totalStakeDiv = document.getElementById('totalStake');
+                
+                if (this.selectedBets.length === 0 || this.betAmount <= 0) {
+                    potentialReturnDiv.style.display = 'none';
+                    totalStakeDiv.textContent = '0.00';
+                    return;
+                }
+
+                // For multi-game betting, stake is the bet amount (not multiplied by selections)
+                const totalStake = this.betAmount;
+                totalStakeDiv.textContent = totalStake.toFixed(2);
+
+                // Calculate potential return by MULTIPLYING all odds together
+                // ALWAYS use current prices from DOM
+                let combinedOdds = 1;
+                this.selectedBets.forEach(bet => {
+                    const betElement = document.querySelector(`.item[data-id="${bet.id}"]`);
+                    if (betElement) {
+                        const currentPrice = parseFloat(betElement.dataset.price);
+                        combinedOdds *= currentPrice;
+                    } else {
+                        combinedOdds *= bet.price;
+                    }
+                });
+                
+                const potentialReturn = combinedOdds * this.betAmount;
+
+                returnAmountDiv.textContent = `K${potentialReturn.toFixed(2)}`;
+                potentialReturnDiv.style.display = 'block';
+            }
+
+            generateQRCode() {
+                const qrImageContainer = document.getElementById('qrImageContainer');
+                const qrImage = document.getElementById('qrImage');
+                
+                if (this.selectedBets.length === 0) {
+                    alert('Please select at least one bet before generating a QR code!');
+                    return;
+                }
+
+                if (this.betAmount <= 0) {
+                    alert('Please enter a valid bet amount!');
+                    return;
+                }
+
+                // Calculate combined odds and potential return using CURRENT prices
+                let combinedOdds = 1;
+                this.selectedBets.forEach(bet => {
+                    const betElement = document.querySelector(`.item[data-id="${bet.id}"]`);
+                    if (betElement) {
+                        const currentPrice = parseFloat(betElement.dataset.price);
+                        combinedOdds *= currentPrice;
+                    } else {
+                        combinedOdds *= bet.price;
+                    }
+                });
+                const potentialReturn = combinedOdds * this.betAmount;
+
+                // Create QR code content
+                this.currentQRContent = this.formatQRContent(combinedOdds, potentialReturn);
+                
+                // Generate QR code using the API
+                qrImage.src = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(this.currentQRContent);
+                qrImageContainer.style.display = 'block';
+                
+                // Scroll to QR code
+                qrImageContainer.scrollIntoView({ behavior: 'smooth' });
+            }
+
+            downloadQRCode() {
+                if (!this.currentQRContent) {
+                    alert('Please generate a QR code first!');
+                    return;
+                }
+                
+                const link = document.createElement('a');
+                link.download = 'betting-slip-qr.png';
+                link.href = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=" + encodeURIComponent(this.currentQRContent);
+                link.click();
+            }
+
+            formatQRContent(combinedOdds, potentialReturn) {
+                let content = '🏉 BETTING SLIP PREVIEW (Reciept)🏉\n\n';
+                content += 'SELECTED BETS:\n';
+                
+                this.selectedBets.forEach(bet => {
+                    // Get current price for QR code
+                    const betElement = document.querySelector(`.item[data-id="${bet.id}"]`);
+                    let currentDisplayPrice = bet.displayPrice;
+                    if (betElement) {
+                        const currentPrice = parseFloat(betElement.dataset.price);
+                        currentDisplayPrice = `K${currentPrice.toFixed(2)}`;
+                    }
+                    
+                    content += `• ${bet.name} ${bet.type} (${currentDisplayPrice})\n`;
+                });
+                
+                content += `\nBET AMOUNT: K${this.betAmount.toFixed(2)}\n`;
+                content += `COMBINED ODDS: ${combinedOdds.toFixed(2)}\n`;
+                content += `POTENTIAL RETURN: K${potentialReturn.toFixed(2)}\n\n`;
+                content += `DATE: ${new Date().toLocaleString()}\n`;
+                content += `BET ID: ${this.generateBetId()}`;
+                
+                return content;
+            }
+
+            generateBetId() {
+                return 'BET-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+            }
+
+            submitBet() {
+                if (this.selectedBets.length === 0) {
+                    alert('Please select at least one bet before placing your wager!');
+                    return;
+                }
+
+                if (this.betAmount <= 0) {
+                    alert('Please enter a valid bet amount!');
+                    return;
+                }
+
+                const successMessage = document.getElementById('successMessage');
+                successMessage.style.display = 'block';
+
+                // Scroll to success message
+                successMessage.scrollIntoView({ behavior: 'smooth' });
+
+                // Reset form after 5 seconds
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                    this.resetForm();
+                }, 5000);
+            }
+
+            resetForm() {
+                // Uncheck all checkboxes
+                document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                    checkbox.checked = false;
+                });
+
+                // Remove selected class
+                document.querySelectorAll('.item.selected').forEach(item => {
+                    item.classList.remove('selected');
+                });
+
+                // Clear selected bets
+                this.selectedBets = [];
+                this.betAmount = 0;
+                this.totalOdds = 1.00;
+                
+                // Reset input
+                document.getElementById('betAmount').value = '';
+                
+                // Hide QR code
+                document.getElementById('qrImageContainer').style.display = 'none';
+                
+                // Update UI
+                this.updateSummary();
+                this.updateSelectionsDisplay();
+                this.calculatePotentialReturn();
+            }
+        }
+
+        // Initialize the application when DOM is loaded
+        let bettingCalculator;
+        document.addEventListener('DOMContentLoaded', () => {
+            bettingCalculator = new MultiGameBettingCalculator();
+        });
+    </script>
+</body>
+</html>
